@@ -1,6 +1,6 @@
 # Free Booking Automation
 
-Personalized confirmation emails every time someone books on your Cal.com page. Automated. Free. No coding required.
+Personalized confirmation emails + Google Calendar events every time someone books on your Cal.com page. Automated. Free. No coding required.
 
 Built with Cal.com + Gmail + Google Apps Script. No Zapier. No paid tools. Costs $0 to run.
 
@@ -23,7 +23,7 @@ Run the builder. Answer a few questions about your session types and what you wa
 - A ready-to-paste Google Apps Script (`.gs` file)
 - A step-by-step setup guide
 
-Paste the script into Google Apps Script, connect your Cal.com webhook, done. Every booking triggers the right personalized email within seconds.
+Paste the script into Google Apps Script, connect your Cal.com webhook, done. Every booking triggers the right personalized email and adds the appointment to your Google Calendar — within seconds.
 
 ---
 
@@ -34,6 +34,7 @@ Paste the script into Google Apps Script, connect your Cal.com webhook, done. Ev
 | Cal.com | Free | cal.com |
 | Gmail | Free | gmail.com |
 | Google Apps Script | Free | script.google.com |
+| Google Calendar | Free | calendar.google.com |
 | Python 3 | Free | python.org |
 
 ---
@@ -70,9 +71,9 @@ Script reads the event type name
         ↓
 Routes to the correct email template
         ↓
-Gmail sends personalized confirmation
+Gmail sends personalized confirmation   ← client inbox within seconds
         ↓
-Client inbox — within seconds
+Google Calendar event created           ← booking logged to your calendar
 ```
 
 ---
@@ -120,6 +121,22 @@ Two lines in `doPost()` using `SpreadsheetApp`. Tracks every booking automatical
 Use `UrlFetchApp` to hit a Twilio or Pushover endpoint after each booking.
 
 Full instructions in the generated `setup-guide-[yourname].md`.
+
+---
+
+## Roadmap
+
+Features planned for future versions:
+
+- **SMS confirmation to client** — text the client a confirmation immediately after booking (Twilio)
+- **SMS alert to you** — get notified on your phone every time someone books
+- **Automated reminders** — 24-hour and 1-hour reminder emails sent automatically before the session
+- **Cancellation handling** — custom email when a booking is cancelled or rescheduled
+- **Booking log to Google Sheets** — every booking appended to a spreadsheet automatically
+- **Multi-host routing** — different confirmation emails depending on which team member was booked
+- **HTML email support** — styled emails instead of plain text
+
+Follow updates: [johnsonjoseph2.substack.com](https://johnsonjoseph2.substack.com)
 
 ---
 
